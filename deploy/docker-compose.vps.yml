@@ -1,15 +1,28 @@
 # TRAME — projet Docker du VPS Hostinger (https://trame.tringa.cloud)
 # Le conteneur télécharge au démarrage le site compilé (branche « deploy » de ce dépôt).
 # Mise à jour : pousser un nouveau build sur la branche deploy, puis redémarrer le projet « trame ».
+# Accès protégé : TRAME_USER et TRAME_PASSWORD sont des variables d'environnement du projet,
+# définies sur le serveur uniquement (jamais dans ce dépôt). Sans mot de passe, le conteneur ne démarre pas.
 services:
   trame:
     image: nginx:1.27-alpine
     container_name: trame
     restart: unless-stopped
+    environment:
+      - TRAME_USER=${TRAME_USER:-trame}
+      - TRAME_PASSWORD=${TRAME_PASSWORD:?TRAME_PASSWORD manquant}
     command:
       - sh
       - -c
-      - "set -e; rm -rf /usr/share/nginx/html/*; curl -fsSL https://codeload.github.com/git-granit/trame/tar.gz/refs/heads/deploy | tar xz -C /usr/share/nginx/html --strip-components=1; mv /usr/share/nginx/html/nginx.conf /etc/nginx/conf.d/default.conf; rm -f /usr/share/nginx/html/README.md; exec nginx -g 'daemon off;'"
+      - |
+        set -e
+        test -n "$$TRAME_PASSWORD"
+        printf '%s:{PLAIN}%s\n' "$$TRAME_USER" "$$TRAME_PASSWORD" > /etc/nginx/.htpasswd
+        rm -rf /usr/share/nginx/html/*
+        curl -fsSL https://codeload.github.com/git-granit/trame/tar.gz/refs/heads/deploy | tar xz -C /usr/share/nginx/html --strip-components=1
+        mv /usr/share/nginx/html/nginx.conf /etc/nginx/conf.d/default.conf
+        rm -f /usr/share/nginx/html/README.md
+        exec nginx -g 'daemon off;'
     networks:
       - root_default
     labels:

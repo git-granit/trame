@@ -1,0 +1,6 @@
+.fiche-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 2px solid var(--color-divider); }
+.fiche-cell { padding: 16px 20px 18px 0; margin-right: 20px; border-bottom: 1px solid var(--color-divider); display: flex; flex-direction: column; gap: 6px; }
+.fiche-cell .k { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: var(--color-accent-700); }
+.fiche-cell .v { font-size: 14px; line-height: 1.45; }
+@media (max-width: 1100px) { .fiche-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fiche-cell { grid-column: span 1 !important; } }
+@media print { .page-head .row, .sidebar, header { display: none !important; } }

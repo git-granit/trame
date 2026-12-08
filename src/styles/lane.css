@@ -1,0 +1,7 @@
+.lane-label textarea { width: 100%; border: 1px solid transparent; background: transparent; font: inherit; font-size: 12px; font-weight: 700; padding: 2px 4px; resize: none; overflow: hidden; line-height: 1.25; white-space: normal; word-break: break-word; }
+.lane-label textarea:hover, .lane-label textarea:focus { border-color: var(--color-divider); background: var(--color-bg); outline: none; }
+.canvas.linking .react-flow__handle { opacity: 1; }
+.react-flow__edgeupdater { cursor: crosshair; }
+.react-flow__edgeupdater-source, .react-flow__edgeupdater-target { fill: var(--color-accent); stroke: var(--color-bg); stroke-width: 2; }
+.react-flow__edgeupdater { opacity: 0; }
+.react-flow__edge.selected .react-flow__edgeupdater, .react-flow__edge:hover .react-flow__edgeupdater { opacity: 1; }

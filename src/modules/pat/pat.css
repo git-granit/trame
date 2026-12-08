@@ -1,0 +1,45 @@
+.pat-back { font-size: 12px; font-weight: 700; cursor: pointer; background: none; border: 0; padding: 0; color: var(--color-accent-700); text-align: left; }
+.pat-back:hover, .pat-link:hover { text-decoration: underline; }
+.pat-link { font-size: 13px; font-weight: 600; cursor: pointer; background: none; border: 0; padding: 0; color: var(--color-accent-700); text-align: left; font-family: inherit; }
+.pat-stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 2px solid var(--color-divider); margin-bottom: 16px; }
+.pat-stage { padding: 14px 20px; border: 0; border-right: 1px solid var(--color-divider); cursor: pointer; background: transparent; text-align: left; font: inherit; color: inherit; box-shadow: inset 0 -3px 0 transparent; }
+.pat-stage:last-child { border-right: 0; }
+.pat-stage:hover { background: var(--color-neutral-200); }
+.pat-stage.on { background: var(--color-neutral-200); box-shadow: inset 0 -3px 0 var(--color-accent); }
+.pat-stage .n { font-size: 11px; font-weight: 700; color: var(--color-neutral-700); }
+.pat-stage .c { font-family: var(--font-heading); font-weight: 800; font-size: 30px; line-height: 1.1; }
+.pat-tr { cursor: pointer; }
+.pat-tr:hover { background: var(--color-neutral-200); }
+.pat-bar { height: 6px; background: var(--color-neutral-300); }
+.pat-pips { display: flex; gap: 3px; }
+.pat-pips div { flex: 1; height: 10px; border: 1px solid var(--color-text); }
+.pat-steps { display: flex; border: 2px solid var(--color-divider); overflow-x: auto; margin-bottom: 20px; }
+.pat-step { flex: 1 0 150px; padding: 12px 20px; border-right: 1px solid var(--color-divider); display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.pat-step:last-child { border-right: 0; }
+.pat-mark { width: 20px; height: 20px; flex: none; border: 2px solid; color: var(--color-bg); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.pat-split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); border: 2px solid var(--color-divider); }
+.pat-split.even { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.pat-col { padding: 20px 28px 32px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.pat-col + .pat-col { border-left: 2px solid var(--color-divider); }
+.pat-facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--color-divider); }
+.pat-facts > div { padding: 10px 0; border-bottom: 1px solid var(--color-divider); }
+.pat-lbl { font-size: 11px; color: var(--color-neutral-700); }
+.pat-val { font-size: 14px; font-weight: 700; }
+.pat-piece { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--color-divider); }
+.pat-opts { display: flex; border: 1px solid var(--color-divider); }
+.pat-opts button { padding: 5px 9px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; border: 0; border-right: 1px solid var(--color-divider); background: transparent; color: var(--color-text); white-space: nowrap; }
+.pat-opts button:last-child { border-right: 0; }
+.pat-seg { display: flex; border: 1px solid var(--color-divider); }
+.pat-seg button { padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: 0; border-right: 1px solid var(--color-divider); background: transparent; color: var(--color-text); }
+.pat-seg button.on { background: var(--color-text); color: var(--color-bg); }
+.pat-mono { font-weight: 700; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; white-space: nowrap; }
+.pat-hist { display: grid; grid-template-columns: 70px 1fr; gap: 10px; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid var(--color-divider); }
+.pat-doc { display: flex; gap: 8px; padding: 8px; background: var(--color-surface); font-size: 12.5px; cursor: pointer; border: 0; font-family: inherit; color: inherit; text-align: left; width: 100%; }
+.pat-doc:hover { background: var(--color-neutral-300); }
+.pat-presta { padding: 14px; border: 2px solid; cursor: pointer; display: flex; flex-direction: column; gap: 4px; text-align: left; font: inherit; color: inherit; }
+.pat-attrs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-top: 2px solid var(--color-divider); }
+.pat-attrs > div { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--color-divider); }
+.pat-kick { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--color-accent-700); }
+.pat-pre { display: flex; gap: 10px; align-items: flex-start; padding-bottom: 10px; border-bottom: 1px solid var(--color-divider); }
+.pat-pre .box { width: 18px; height: 18px; flex: none; border: 2px solid; color: var(--color-bg); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.pat-dot { width: 9px; height: 9px; border: 2px solid; display: inline-block; }

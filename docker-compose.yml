@@ -1,0 +1,20 @@
+# TRAME — déploiement sur le VPS Hostinger srv1105729 (https://trame.tringa.cloud)
+# Calqué sur le projet rt-master : Traefik du serveur (réseau root_default, résolveur mytlschallenge).
+services:
+  trame:
+    build: .
+    image: trame:latest
+    container_name: trame
+    restart: unless-stopped
+    networks:
+      - root_default
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=root_default
+      - traefik.http.routers.trame.rule=Host(`trame.tringa.cloud`)
+      - traefik.http.routers.trame.entrypoints=websecure
+      - traefik.http.routers.trame.tls.certresolver=mytlschallenge
+      - traefik.http.services.trame.loadbalancer.server.port=80
+networks:
+  root_default:
+    external: true

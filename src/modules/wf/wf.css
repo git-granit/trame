@@ -1,0 +1,38 @@
+.wf-page { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.wf-head .page-head { margin: 0; padding: 24px 32px; }
+.wf-split { display: grid; flex: 1; min-height: 0; }
+.wf-list { border-right: 2px solid var(--color-divider); overflow: auto; }
+.wf-pane { overflow: auto; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 20px; }
+.wf-item { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 14px 20px; border: 0; border-bottom: 1px solid var(--color-divider); background: transparent; text-align: left; cursor: pointer; box-shadow: inset 3px 0 0 transparent; color: var(--color-text); }
+.wf-item:hover, .wf-item.sel { background: var(--color-neutral-200); }
+.wf-item.sel { box-shadow: inset 3px 0 0 var(--color-accent); }
+.wf-seg { display: flex; border: 1px solid var(--color-divider); }
+.wf-seg button { padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; background: transparent; color: var(--color-text); border: 0; border-right: 1px solid var(--color-divider); }
+.wf-seg button:last-child { border-right: 0; }
+.wf-seg button.on { background: var(--color-text); color: var(--color-bg); }
+.wf-steps { flex: none; display: flex; align-items: stretch; border: 2px solid var(--color-text); overflow-x: auto; }
+.wf-step { flex: 1 0 150px; min-width: 150px; padding: 12px 14px; border-right: 1px solid var(--color-divider); display: flex; flex-direction: column; gap: 4px; }
+.wf-step.now { background: var(--color-accent); color: var(--color-bg); }
+.wf-mk { width: 20px; height: 20px; flex: none; border: 2px solid; color: var(--color-bg); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.wf-change { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 13.5px; padding: 7px 0; border-bottom: 1px solid var(--color-divider); }
+.wf-toggle { width: 36px; height: 20px; flex: none; border: 2px solid var(--color-text); position: relative; cursor: pointer; }
+.wf-toggle i { position: absolute; top: 2px; width: 12px; height: 12px; }
+.wf-cstep { width: 260px; background: var(--color-bg); border: 2px solid var(--color-text); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.wf-cstep.auto { border-color: var(--color-divider); }
+.wf-add { width: 150px; border: 2px dashed var(--color-divider); display: flex; align-items: center; padding: 12px; font-size: 13px; font-weight: 700; cursor: pointer; background: transparent; color: var(--color-text); text-align: left; }
+.wf-add:hover { border-color: var(--color-accent); color: var(--color-accent-700); }
+.wf-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 2px solid var(--color-divider); }
+.wf-opt { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--color-divider); cursor: pointer; }
+.wf-ftype { display: flex; gap: 10px; align-items: center; width: 100%; padding: 9px 14px; border: 0; border-bottom: 1px solid var(--color-divider); background: transparent; cursor: pointer; text-align: left; color: var(--color-text); }
+.wf-ftype:hover { background: var(--color-neutral-200); }
+.wf-ftype b { width: 26px; height: 20px; border: 1px solid var(--color-text); font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.wf-field { padding: 12px 20px; border-bottom: 1px solid var(--color-divider); display: flex; flex-direction: column; gap: 6px; outline-offset: -2px; }
+.wf-field.edit { cursor: pointer; }
+.wf-field.edit:hover { background: var(--color-neutral-100); }
+.wf-field.sel { outline: 2px solid var(--color-accent); }
+.wf-rule { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--color-divider); }
+.wf-chip { padding: 3px 8px; border: 1px solid var(--color-text); font-weight: 700; }
+.wf-chip.dark { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+.wf-muted { color: var(--color-neutral-700); }
+.wf-pane > * { flex: none; }
+.wf-cstep select.input { padding-left: 6px; padding-right: 2px; }
